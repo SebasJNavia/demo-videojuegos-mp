@@ -199,7 +199,7 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 73466011}
-    PlayerPrefab: {fileID: 1951120689}
+    PlayerPrefab: {fileID: 4550293316181860755, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: 8fff4c6ee18e8d94b84cb0333c5921fd, type: 2}
@@ -787,7 +787,7 @@ GameObject:
   - component: {fileID: 1885255130}
   - component: {fileID: 1885255129}
   m_Layer: 5
-  m_Name: Button (1)
+  m_Name: Client
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -856,7 +856,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1885255130}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1888588000}
+        m_TargetAssemblyTypeName: NetworkConnection, Assembly-CSharp
+        m_MethodName: StartClient
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1885255130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -907,6 +919,7 @@ GameObject:
   - component: {fileID: 1888587998}
   - component: {fileID: 1888587997}
   - component: {fileID: 1888587996}
+  - component: {fileID: 1888588000}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -999,6 +1012,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1888588000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1888587995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7a266f66e38ad1498ec174df96ddf15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkConnection
 --- !u!1 &1947632490
 GameObject:
   m_ObjectHideFlags: 0
@@ -1136,11 +1161,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1947632490}
   m_CullTransparentMesh: 1
---- !u!1 &1951120689 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4550293316181860755, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-  m_PrefabInstance: {fileID: 5886092839825244767}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1956876507
 GameObject:
   m_ObjectHideFlags: 0
@@ -1154,7 +1174,7 @@ GameObject:
   - component: {fileID: 1956876510}
   - component: {fileID: 1956876509}
   m_Layer: 5
-  m_Name: Button
+  m_Name: Host
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1223,7 +1243,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1956876510}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1888588000}
+        m_TargetAssemblyTypeName: NetworkConnection, Assembly-CSharp
+        m_MethodName: StartHost
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1956876510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1262,74 +1294,12 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1956876507}
   m_CullTransparentMesh: 1
---- !u!1001 &5886092839825244767
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 801412543052208127, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: GlobalObjectIdHash
-      value: 15828505
-      objectReference: {fileID: 0}
-    - target: {fileID: 3713874929277561414, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3713874929277561414, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3713874929277561414, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3713874929277561414, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3713874929277561414, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3713874929277561414, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3713874929277561414, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3713874929277561414, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3713874929277561414, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3713874929277561414, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4550293316181860755, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
-      propertyPath: m_Name
-      value: Player
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 05c3952590e061947b975e6ecfceaad3, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1202082679}
   - {fileID: 607796481}
-  - {fileID: 5886092839825244767}
   - {fileID: 1619584069}
   - {fileID: 73466010}
   - {fileID: 1888587999}
